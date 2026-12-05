@@ -1,29 +1,38 @@
-# CG_Drawing documentation
+# Coordinate Visualizer (CG_Drawing): documentation
 
-This folder holds the project's architecture and requirements docs. The docs follow the docs-as-code approach: they live in the repo next to the code and change with it.
+The Coordinate Visualizer is a browser-only study tool for computer graphics students. A student pastes OpenGL or GLUT C++ code and sees the vertex coordinates on labeled graph paper and the GLUT window output. It is plain HTML, CSS and ES6 JavaScript, with no build and no server.
 
-## What is here
+## The five pillars
 
-| Folder or file | What it holds |
-|----------------|---------------|
-| [architecture/README.md](architecture/README.md) | arc42 architecture docs, sections 1 to 12 |
-| [adr/README.md](adr/README.md) | Architecture decision records (ADRs), with an index and a template |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM): requirement, design, code, tests, status |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context → containers → components → code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement → design → code → test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-Existing project docs at the repo root. This set does not change them:
+## Where to start
 
-- [README.md](../README.md): what the tool does, how to run and deploy it, supported GL subset.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): a short architecture note written earlier.
-- [CLAUDE.md](../CLAUDE.md): commands and reading order for coding agents.
-- Component notes at the repo root (for example [Renderer.md](../Renderer.md) and [Transpiler.md](../Transpiler.md)).
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-## Docs as code
+## Other documentation
 
-- Docs live in this repo next to the code. They are Markdown. Diagrams use Mermaid, which GitHub renders.
-- A change to behaviour, structure or deployment ships in the same pull request as the code it describes.
-- A new architectural decision gets a new ADR. Never rewrite an accepted ADR. Write a new ADR that supersedes it, and mark the old one as superseded.
-- Every new requirement gets a row in the [traceability matrix](requirements/traceability-matrix.md).
-- Facts that the code does not show are marked `(inferred)` or left as `TODO`.
-- Dates stay `unknown` unless a file in the repo shows them.
+The project's own notes are at the repo root. This set does not change them.
 
-The arc42 set, the ADRs and the matrix were reconstructed from the code on 2026-12-05. Check them against the code when you change it.
+- [README.md](../README.md): what the tool does, how to run and deploy it, the supported GL subset.
+- [ARCHITECTURE.md](../ARCHITECTURE.md): a short architecture note.
+- [CLAUDE.md](../CLAUDE.md): run commands and the files to read first, for coding agents.
+- [Instruction.md](../Instruction.md): a setup prompt written for an AI agent. It is not a requirement and this set does not use it as a source.
+- Component notes at the repo root: [AppShell.md](../AppShell.md), [GLEmulator.md](../GLEmulator.md), [Presets.md](../Presets.md), [Renderer.md](../Renderer.md), [Styles.md](../Styles.md), [Transpiler.md](../Transpiler.md), [UIController.md](../UIController.md), [VertexTable.md](../VertexTable.md).
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `e50bf36` | Whole repository. Migrated from the 2026-12-05 layout (arc42 in `architecture/`, ADRs in `adr/`, RTM in `requirements/`) to the five-pillar layout |
